@@ -22,7 +22,7 @@ collections:
             fields:
               - { label: "Enable Promo Banner?", name: "enabled", widget: "boolean", default: false, required: false }
               - { label: "Promo Title", name: "title", widget: "string", required: false, hint: "e.g. Navaratri 2026" }
-              - { label: "Discount Text", name: "discountText", widget: "string", required: false, hint: "e.g. 20% OFF on all LilAura traditional jewellery on ETSY checkout" }
+              - { label: "Discount Text", name: "discountText", widget: "string", required: false, hint: "e.g. 20% OFF on all LilAura jewellery on ETSY checkout" }
               - { label: "Promo End Date & Time", name: "endTime", widget: "datetime", required: false }
 
           # 2. Product Categories
@@ -33,8 +33,8 @@ collections:
             required: false
             summary: '{{fields.title}}'
             fields:
-              - { label: "Category ID", name: "id", widget: "string", required: false, hint: "e.g. all, kadas, necklaces, traditional, earrings, rings" }
-              - { label: "Display Title", name: "title", widget: "string", required: false, hint: "e.g. Kadas & Cuffs" }
+              - { label: "Category ID", name: "id", widget: "string", required: false, hint: "e.g. all, traditional, ad-pearl, anti-tarnish, necklaces, kadas, earrings, rings" }
+              - { label: "Display Title", name: "title", widget: "string", required: false, hint: "e.g. Lumière — AD & Pearl" }
 
           # 3. Product Items List
           - name: "items"
@@ -45,11 +45,18 @@ collections:
             summary: '[#{{fields.id}}] {{fields.name}}'
             fields:
               - { label: "Product ID (Auto-Generated)", name: "id", widget: "auto_id", required: false, hint: "Auto-incremented & locked — use this number in your SKU" }
-              - { label: "SKU", name: "sku", widget: "string", required: false, hint: "Stock Keeping Unit, e.g. TRNK-PN-49" }
+              - { label: "SKU", name: "sku", widget: "string", required: false, hint: "Stock Keeping Unit, e.g. ADNK-LUM-54" }
               - { label: "Product Name", name: "name", widget: "string", required: false }
               - { label: "Price (£) (Internal Reference)", name: "price", widget: "number", value_type: "float", required: false, hint: "Hidden on storefront; optional" }
               - { label: "In Stock?", name: "inStock", widget: "boolean", default: true, required: false }
-              - { label: "Main Collection Line", name: "mainLine", widget: "select", options: ["anti-tarnish", "traditional"], required: false }
+              - label: "Main Collection Line"
+                name: "mainLine"
+                widget: "select"
+                options:
+                  - { label: "Traditional Heritage", value: "traditional" }
+                  - { label: "Lumière — AD & Pearl", value: "ad-pearl" }
+                  - { label: "Anti-Tarnish Everyday Luxury", value: "anti-tarnish" }
+                required: false
               - { label: "Sub-Category", name: "subCategory", widget: "select", options: ["necklaces", "kadas", "earrings", "rings"], required: false }
               - { label: "Category (Internal)", name: "category", widget: "string", required: false }
               - { label: "Primary Image URL", name: "image", widget: "string", required: false, hint: "Public HTTPS image URL or /images/uploads/ path" }
