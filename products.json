@@ -8,27 +8,35 @@
   "categories": [
     {
       "id": "all",
-      "title": "All"
+      "title": "All Jewellery"
+    },
+    {
+      "id": "traditional",
+      "title": "Traditional Heritage"
+    },
+    {
+      "id": "ad-pearl",
+      "title": "Lumière — AD & Pearl"
+    },
+    {
+      "id": "anti-tarnish",
+      "title": "Anti-Tarnish Everyday Luxury"
     },
     {
       "id": "necklaces",
-      "title": "Anti-Tarnish Necklaces"
+      "title": "Necklaces"
     },
     {
       "id": "kadas",
       "title": "Kadas & Cuffs"
     },
     {
-      "id": "traditional",
-      "title": "Traditional"
-    },
-    {
       "id": "earrings",
-      "title": "Earrings and Studs"
+      "title": "Earrings & Studs"
     },
     {
       "id": "rings",
-      "title": "Rings"
+      "title": "Finger Rings"
     }
   ],
   "items": [

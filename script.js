@@ -1,4 +1,4 @@
-/* LilAura storefront behaviour with dual-tier filtering, backward compatibility routing, pinned products, dynamic promo timer, hidden prices, and homepage slideshows. */
+/* LilAura storefront behaviour with multi-collection filtering, backward compatibility routing, pinned products, dynamic promo timer, hidden prices, and homepage slideshows. */
 (() => {
   'use strict';
 
@@ -39,19 +39,29 @@
   };
   const writeJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } };
 
-  // SMART CATEGORIZATION
+  // SMART CATEGORIZATION: Multi-collection matcher (Traditional Heritage, Lumière — AD & Pearl, Anti-Tarnish Everyday Luxury)
   const getMainLine = product => {
-    const ml = String(product?.mainLine || '').toLowerCase();
+    const ml = String(product?.mainLine || '').toLowerCase().trim();
     const cat = String(product?.category || '').toLowerCase();
     const name = String(product?.name || '').toLowerCase();
     
+    if (ml === 'ad-pearl') return 'ad-pearl';
     if (ml === 'traditional') return 'traditional';
     if (ml === 'anti-tarnish') return 'anti-tarnish';
     
-    if (cat.includes('traditional') || /palakka|jhumka|temple|kasu mala|heritage|brass|lakshmi|nagas|haram|ghungroo|meenakari/.test(name)) {
+    if (cat.includes('ad-pearl') || cat.includes('lumiere') || cat.includes('lumière') || cat.includes('american diamond') || /american diamond|\bad\b|lumiere|lumière/.test(name)) {
+      return 'ad-pearl';
+    }
+    if (cat.includes('traditional') || /palakka|jhumka|temple|kasu mala|heritage|brass|lakshmi|nagas|haram|ghungroo|meenakari|elakkathali|kemp/.test(name)) {
       return 'traditional';
     }
     return 'anti-tarnish';
+  };
+
+  const formatLineLabel = line => {
+    if (line === 'traditional') return 'Traditional Heritage';
+    if (line === 'ad-pearl') return 'Lumière — AD & Pearl';
+    return 'Anti-Tarnish Luxury';
   };
 
   const getSubCategory = product => {
@@ -95,6 +105,7 @@
     activeSub: 'all',
     isHome: false,
     async init() {
+      this.initAnimations();
       this.initAccordion();
       this.initPromoTimer();
       this.initScrollButton();
@@ -148,7 +159,7 @@
       let cat = params.get('cat');
 
       if (cat) {
-        if (cat === 'anti-tarnish' || cat === 'traditional') {
+        if (cat === 'anti-tarnish' || cat === 'traditional' || cat === 'ad-pearl') {
           line = cat;
         } else if (cat !== 'all') {
           sub = cat;
@@ -196,13 +207,14 @@
           <div class="filter-container">
             <div class="filter-row-primary">
               <button type="button" class="filter-btn-primary ${this.activeLine === 'all' ? 'active' : ''}" data-line="all">All Collections</button>
-              <button type="button" class="filter-btn-primary ${this.activeLine === 'anti-tarnish' ? 'active' : ''}" data-line="anti-tarnish">Anti-Tarnish Everyday Luxury</button>
               <button type="button" class="filter-btn-primary ${this.activeLine === 'traditional' ? 'active' : ''}" data-line="traditional">Traditional Heritage</button>
+              <button type="button" class="filter-btn-primary ${this.activeLine === 'ad-pearl' ? 'active' : ''}" data-line="ad-pearl">Lumière — AD &amp; Pearl</button>
+              <button type="button" class="filter-btn-primary ${this.activeLine === 'anti-tarnish' ? 'active' : ''}" data-line="anti-tarnish">Anti-Tarnish Everyday Luxury</button>
             </div>
             <div class="filter-row-secondary">
               <button type="button" class="filter-btn-secondary ${this.activeSub === 'all' ? 'active' : ''}" data-sub="all">All Types</button>
               <button type="button" class="filter-btn-secondary ${this.activeSub === 'necklaces' ? 'active' : ''}" data-sub="necklaces">Necklaces</button>
-              <button type="button" class="filter-btn-secondary ${this.activeSub === 'kadas' ? 'active' : ''}" data-sub="kadas">Kada's & Cuffs</button>
+              <button type="button" class="filter-btn-secondary ${this.activeSub === 'kadas' ? 'active' : ''}" data-sub="kadas">Kada's &amp; Cuffs</button>
               <button type="button" class="filter-btn-secondary ${this.activeSub === 'earrings' ? 'active' : ''}" data-sub="earrings">Earrings</button>
               <button type="button" class="filter-btn-secondary ${this.activeSub === 'rings' ? 'active' : ''}" data-sub="rings">Finger Rings</button>
             </div>
@@ -238,7 +250,7 @@
       if (!grid) return;
       const products = this.getVisibleProducts();
       if (!products.length) {
-        grid.innerHTML = '<p class="catalogue-message" role="status" style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0;">No items match this specific selection. Please try adjusting your filters.</p>';
+        grid.innerHTML = '<p class="catalogue-message" role="status" style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0;">New pieces for this selection are arriving soon. Please explore our other collections in the meantime.</p>';
         return;
       }
       grid.innerHTML = products.map((product, idx) => this.productCard(product, idx)).join('');
@@ -251,7 +263,7 @@
       const image = safeURL(product.image, { internal: true });
       const hover = safeURL(product.imageHover, { internal: true });
       const line = getMainLine(product);
-      const label = line === 'traditional' ? 'Traditional Heritage' : 'Anti-Tarnish Luxury';
+      const label = formatLineLabel(line);
       const badge = product.bestseller ? '<span class="tag">Bestseller</span>' : product.newArrival ? '<span class="tag">New Arrival</span>' : '';
       const hoverMarkup = hover ? ( /\.mp4(?:$|\?)/i.test(hover) ? `<video class="hover-img" src="${escapeHTML(hover)}" muted playsinline preload="none" aria-hidden="true"></video>` : `<img class="hover-img" src="${escapeHTML(hover)}" alt="" loading="lazy">`) : '';
       const delayClass = idx % 4 === 1 ? 'reveal-delay-1' : idx % 4 === 2 ? 'reveal-delay-2' : '';
@@ -268,7 +280,7 @@
       const setText = (selector, value) => { const el = $(selector); if (el) el.textContent = value; };
       
       const line = getMainLine(product);
-      const formattedLine = line === 'traditional' ? 'Traditional Heritage' : 'Anti-Tarnish Luxury';
+      const formattedLine = formatLineLabel(line);
       
       setText('#p-cat', formattedLine);
       setText('#p-sku', product.sku ? `SKU: ${product.sku}` : `SKU: LA-${product.id}`);
@@ -381,14 +393,20 @@
       update();
     },
     
-    // DYNAMIC HOMEPAGE SLIDESHOWS
+    // DYNAMIC HOMEPAGE SLIDESHOWS (3 Collections)
     initSlideshows() {
-      const heritageImages = this.products.filter(p => getMainLine(p) === 'traditional' && p.image).map(p => safeURL(p.image, { internal: true }));
-      const everydayImages = this.products.filter(p => getMainLine(p) === 'anti-tarnish' && p.image).map(p => safeURL(p.image, { internal: true }));
+      const heritageImages = this.products.filter(p => getMainLine(p) === 'traditional' && p.image).map(p => safeURL(p.image, { internal: true })).filter(Boolean);
+      const lumiereImages = this.products.filter(p => getMainLine(p) === 'ad-pearl' && p.image).map(p => safeURL(p.image, { internal: true })).filter(Boolean);
+      const everydayImages = this.products.filter(p => getMainLine(p) === 'anti-tarnish' && p.image).map(p => safeURL(p.image, { internal: true })).filter(Boolean);
 
       const setup = (id, images) => {
         const container = document.getElementById(id);
-        if (!container || images.length < 2) return;
+        if (!container || images.length === 0) return;
+
+        if (images.length === 1) {
+          container.innerHTML = `<img src="${escapeHTML(images[0])}" class="slide-layer active" alt="" loading="lazy">`;
+          return;
+        }
         
         container.innerHTML = `
           <img src="${escapeHTML(images[0])}" class="slide-layer active" alt="" loading="lazy">
@@ -413,6 +431,7 @@
       };
 
       setup('heritage-slideshow', heritageImages);
+      setup('lumiere-slideshow', lumiereImages);
       setup('everyday-slideshow', everydayImages);
     },
 

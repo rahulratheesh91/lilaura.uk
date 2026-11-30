@@ -98,9 +98,9 @@ h1, h2, h3, h4, .logo, .mega-feature span, .pname, .time b, .review p, .foot-log
 .under { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 4px; color: var(--ink); transition: var(--transition-fast); }
 .under:hover { color: var(--gold); border-color: var(--gold); }
 
-/* FEATURED EDITORIAL SECTIONS (Updated for shorter layout & dynamic slideshows) */
-.editorial { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1200px; margin: 0 auto; }
-.ed-card { position: relative; overflow: hidden; background: var(--soft); aspect-ratio: 16/10; display: block; }
+/* FEATURED EDITORIAL SECTIONS (3-Column House Layout & Dynamic Slideshows) */
+.editorial { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; max-width: 1400px; margin: 0 auto; }
+.ed-card { position: relative; overflow: hidden; background: var(--soft); aspect-ratio: 4 / 4.3; display: block; }
 .ed-slideshow { position: absolute; inset: 0; width: 100%; height: 100%; }
 .slide-layer { 
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; 
@@ -110,14 +110,25 @@ h1, h2, h3, h4, .logo, .mega-feature span, .pname, .time b, .review p, .foot-log
 .slide-layer.active { opacity: 1; z-index: 1; }
 .ed-card:hover .slide-layer.active { transform: scale(1.05); }
 
-.ed-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.2) 100%); z-index: 2; pointer-events: none;}
-.ed-copy { position: absolute; left: 24px; right: 24px; bottom: 24px; color: #fff; z-index: 3; pointer-events: none;}
-.ed-copy h3 { font-size: 38px; margin: 8px 0; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+.ed-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.18) 100%); z-index: 2; pointer-events: none; }
+.ed-copy { position: absolute; left: 24px; right: 24px; bottom: 24px; color: #fff; z-index: 3; pointer-events: none; }
+.ed-copy h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; margin: 8px 0; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
 .ed-copy p { text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+
+/* ABOUT PAGE 3-PILLAR GRID */
+.about-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 60px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 50px 0;
+}
 
 /* TWO-TIER FILTER SYSTEM STYLING WITH HORIZONTAL MOBILE SCROLLING */
 .filter-container {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto 50px auto;
     padding: 0 20px;
 }
@@ -132,7 +143,7 @@ h1, h2, h3, h4, .logo, .mega-feature span, .pname, .time b, .review p, .foot-log
     background: transparent;
     border: 1px solid var(--line);
     color: var(--muted);
-    padding: 12px 24px;
+    padding: 12px 22px;
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -286,6 +297,7 @@ h1, h2, h3, h4, .logo, .mega-feature span, .pname, .time b, .review p, .foot-log
     .nav { grid-template-columns: auto 1fr auto; height: 70px; }
     .mega-grid { grid-template-columns: 1fr 1fr !important; }
     .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .editorial { grid-template-columns: repeat(3, 1fr); gap: 16px; }
 }
 
 /* SMALL TABLET / LARGE MOBILE */
@@ -294,14 +306,13 @@ h1, h2, h3, h4, .logo, .mega-feature span, .pname, .time b, .review p, .foot-log
     .recent-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     footer .foot { display: flex !important; flex-direction: column !important; gap: 40px !important; padding: 60px 24px !important; }
     
-    /* Revert slides to tall portrait on small devices to fit text */
     .editorial { grid-template-columns: 1fr; max-width: 600px; }
     .ed-card { aspect-ratio: 4/3; }
+    .about-pillars { grid-template-columns: 1fr; gap: 28px; padding: 36px 0; }
 }
 
 /* MOBILE */
 @media(max-width: 768px) {
-    /* Layout Overrides */
     .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .media { height: auto; aspect-ratio: 3 / 4; }
     .section { padding: 60px 20px; }
@@ -312,7 +323,6 @@ h1, h2, h3, h4, .logo, .mega-feature span, .pname, .time b, .review p, .foot-log
     .filter-btn-primary { white-space: nowrap; flex-shrink: 0; padding: 10px 16px; }
     .mega-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
     
-    /* Mobile Typography Scaling (Scales down from desktop sizes) */
     .announce { font-size: 8.5px; padding: 10px; }
     .hero p { font-size: 15px; margin-bottom: 24px; }
     .btn { font-size: 9px; padding: 14px 20px; }
@@ -324,7 +334,7 @@ h1, h2, h3, h4, .logo, .mega-feature span, .pname, .time b, .review p, .foot-log
 @media(max-width: 560px) {
     .nav { height: 68px; padding: 0 20px; }
     .logo { font-size: 26px; }
-    .logo small { display: none; } /* Hides logo subtext on tiny screens */
+    .logo small { display: none; }
     .nav-left { display: none; }
     .hero-content { left: 5vw; right: 5vw; bottom: 10vh; max-width: 90vw; }
 }
@@ -353,7 +363,6 @@ body.loading { overflow: hidden; height: 100vh; }
     align-items: center;
     justify-content: center;
     transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1), visibility 0.8s;
-    /* Strict Failsafe: Forces the loader to hide after 6 seconds even if JS catastrophically fails */
     animation: forceLoaderHide 6s forwards; 
 }
 .loader-logo {
@@ -385,7 +394,6 @@ body.loaded #lilaura-loader { opacity: 0; visibility: hidden; pointer-events: no
 .reveal-delay-1 { transition-delay: 0.15s; }
 .reveal-delay-2 { transition-delay: 0.3s; }
 
-/* Failsafe for older browsers or accessibility preferences */
 @media (prefers-reduced-motion: reduce) {
    .reveal { opacity: 1; transform: none; transition: none; }
 }

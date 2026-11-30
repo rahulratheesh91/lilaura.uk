@@ -17,7 +17,6 @@
       window.gtmLoaded = true;
       
       window.dataLayer = window.dataLayer || [];
-      // Initialize GTM
       window.dataLayer.push({'gtm.start': new Date().getTime(), event:'gtm.js'});
       window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
       
@@ -26,7 +25,6 @@
         analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500
       });
       
-      // Inject the GTM Script dynamically
       const script = document.createElement('script');
       script.id = 'gtm-script'; 
       script.async = true;
@@ -71,7 +69,6 @@
   window.LilAuraLayout = LilAuraLayout;
 
   document.addEventListener('DOMContentLoaded', () => {
-      // Fire GTM injection
       LilAuraLayout.injectGTM();
 
       const header = document.querySelector('#lilaura-header-mount');
@@ -91,8 +88,9 @@
                 <div>
                   <h4>Collections</h4>
                   <a href="shop">All Jewellery</a>
-                  <a href="shop?cat=anti-tarnish">Anti-Tarnish Everyday</a>
-                  <a href="shop?cat=traditional">Traditional Heritage</a>
+                  <a href="shop?line=traditional">Traditional Heritage</a>
+                  <a href="shop?line=ad-pearl">Lumière — AD &amp; Pearl</a>
+                  <a href="shop?line=anti-tarnish">Anti-Tarnish Everyday</a>
                 </div>
                 <div>
                   <h4>Discover</h4>
@@ -113,7 +111,7 @@
       const footer = document.querySelector('#lilaura-footer-mount');
       if (footer && !footer.dataset.mounted) {
         footer.dataset.mounted = 'true';
-        footer.innerHTML = `<footer><div class="foot" style="grid-template-columns: 1.5fr repeat(3, 1fr);"><div><div class="foot-logo">LilAura</div><p style="max-width:300px;color:var(--soft); margin-top:15px; line-height: 1.8; font-size:14px;">Modern heritage jewellery. Designed to be lived in.</p></div><div><h4>Explore</h4><a href="shop">Shop all</a><a href="shop?cat=anti-tarnish">Everyday Anti-Tarnish jewellery</a><a href="shop?cat=traditional">Traditional Heritage jewellery</a></div><div><h4>Customer care</h4><a href="care">Jewellery care</a><a href="policies">Policies</a><a href="contact">Contact us</a></div><div><h4>About LilAura</h4><a href="about">Our story</a><a href="reviews">Reviews</a><a href="privacy">Privacy</a><a href="https://www.etsy.com/uk/shop/LilauraElegance" target="_blank" rel="noopener noreferrer">Shop on Etsy ↗</a></div></div><div class="copy"><span>© ${new Date().getFullYear()} LilAura UK. All rights reserved.</span><span>Modern heritage. Made to be worn.</span></div></footer>`;
+        footer.innerHTML = `<footer><div class="foot" style="grid-template-columns: 1.5fr repeat(3, 1fr);"><div><div class="foot-logo">LilAura</div><p style="max-width:300px;color:var(--soft); margin-top:15px; line-height: 1.8; font-size:14px;">A curated UK jewellery house spanning heritage, evening brilliance, and everyday luxury.</p></div><div><h4>Explore</h4><a href="shop">Shop all jewellery</a><a href="shop?line=traditional">Traditional Heritage</a><a href="shop?line=ad-pearl">Lumière — AD &amp; Pearl</a><a href="shop?line=anti-tarnish">Anti-Tarnish Everyday</a></div><div><h4>Customer care</h4><a href="care">Jewellery care</a><a href="policies">Policies</a><a href="contact">Contact us</a></div><div><h4>About LilAura</h4><a href="about">Our story</a><a href="reviews">Reviews</a><a href="privacy">Privacy</a><a href="https://www.etsy.com/uk/shop/LilauraElegance" target="_blank" rel="noopener noreferrer">Shop on Etsy ↗</a></div></div><div class="copy"><span>© ${new Date().getFullYear()} LilAura UK. All rights reserved.</span><span>Elegance made eternal.</span></div></footer>`;
       }
 
       if (!document.querySelector('#lilaura-scroll-btn')) {
