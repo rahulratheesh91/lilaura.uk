@@ -1,9 +1,9 @@
 {
   "promoConfig": {
-    "enabled": false,
+    "enabled": true,
     "title": "Navaratri 2026",
-    "discountText": "20% OFF on all LilAura traditional jewellery on ETSY checkout",
-    "endTime": ""
+    "discountText": "20% OFF on all LilAura Lumière - AD & Pearl & Traditional jewellery on ETSY checkout",
+    "endTime": "2027-01-09T23:59:00.000+00:00"
   },
   "categories": [
     {
